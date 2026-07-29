@@ -1,0 +1,46 @@
+import express from 'express'
+import Product from '../models/Product.js'
+
+const router = express.Router()
+
+// GET all canteen products
+router.get('/', async (_req, res) => {
+  try {
+    const products = await Product.find().sort({ createdAt: -1 })
+
+    res.status(200).json({
+      success: true,
+      count: products.length,
+      products,
+    })
+  } catch (error) {
+    console.error('Error fetching products:', error)
+
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch products',
+    })
+  }
+})
+
+// POST a new canteen product
+router.post('/', async (req, res) => {
+  try {
+    const product = await Product.create(req.body)
+
+    res.status(201).json({
+      success: true,
+      message: 'Product created successfully',
+      product,
+    })
+  } catch (error) {
+    console.error('Error creating product:', error)
+
+    res.status(400).json({
+      success: false,
+      message: 'Failed to create product',
+    })
+  }
+})
+
+export default router
