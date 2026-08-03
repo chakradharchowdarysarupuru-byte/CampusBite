@@ -1,7 +1,7 @@
-import { Clock3, Plus, Search, Star } from 'lucide-react'
+import { Clock3, Search, Star } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { categories } from '../data/menuData'
-import type { Category, Product } from '../types/product'
+import { categories } from "../../data/menuData";
+import type { Category, Product } from '../../types/product'
 
 type MenuSectionProps = {
   onAddToCart: (product: Product) => void
@@ -63,9 +63,9 @@ function MenuSection({ onAddToCart }: MenuSectionProps) {
 
   return (
     <section
-      className="bg-white py-20"
-      id="menu"
-    >
+  className="bg-gradient-to-br from-slate-100 via-white to-emerald-50 py-24"
+  id="menu"
+>
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
         {/* Heading and Search */}
@@ -75,9 +75,9 @@ function MenuSection({ onAddToCart }: MenuSectionProps) {
               Campus favourites
             </p>
 
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-              What's cooking today?
-            </h2>
+            <h2 className="mt-3 text-5xl font-black tracking-tight text-slate-900">
+  Explore Our Menu 🍽️
+</h2>
 
             <p className="mt-3 max-w-xl text-slate-500">
               Fresh food, live availability and quick
@@ -114,8 +114,8 @@ function MenuSection({ onAddToCart }: MenuSectionProps) {
               }
               className={`whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition ${
                 activeCategory === category
-                  ? 'bg-slate-950 text-white shadow-lg'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:text-emerald-600'
+  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-xl'
+  : 'bg-white border border-slate-200 text-slate-700 hover:-translate-y-1 hover:shadow-lg'
               }`}
             >
               {category}
@@ -142,17 +142,17 @@ function MenuSection({ onAddToCart }: MenuSectionProps) {
             {filteredItems.map((item) => (
               <article
                 key={item._id}
-                className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-3 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-200/70"
+                className="group overflow-hidden rounded-[32px] bg-white shadow-xl transition duration-500 hover:-translate-y-3 hover:shadow-2xl"
               >
                 {/* Product Image Area */}
-                <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-amber-50 to-orange-100">
-                  <span className="text-8xl transition duration-300 group-hover:scale-110">
+                <div className="relative flex h-64 items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-100 via-white to-orange-100">
+                  <span className="text-9xl transition duration-500 group-hover:scale-125">
                     {item.emoji}
                   </span>
 
                   {item.popular && (
                     <span className="absolute left-4 top-4 rounded-full bg-slate-950 px-3 py-1.5 text-xs font-bold text-white">
-                      🔥 Popular
+                      ⭐ Best Seller
                     </span>
                   )}
 
@@ -169,12 +169,17 @@ function MenuSection({ onAddToCart }: MenuSectionProps) {
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-lg font-black text-slate-950">
+                      <h3 className="text-3xl font-black text-emerald-600">
                         {item.name}
                       </h3>
 
                       <p className="mt-1 text-sm leading-6 text-slate-500">
                         {item.description}
+                        <div className="mt-3">
+  <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
+    {item.stock} Left
+  </span>
+</div>
                       </p>
                     </div>
 
@@ -205,19 +210,13 @@ function MenuSection({ onAddToCart }: MenuSectionProps) {
 
                     {/* Add to Cart */}
                     <button
-                      type="button"
-                      disabled={
-                        !item.available ||
-                        item.stock <= 0
-                      }
-                      onClick={() =>
-                        onAddToCart(item)
-                      }
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition hover:scale-105 hover:bg-emerald-600 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
-                      aria-label={`Add ${item.name} to cart`}
-                    >
-                      <Plus size={20} />
-                    </button>
+  type="button"
+  disabled={!item.available || item.stock <= 0}
+  onClick={() => onAddToCart(item)}
+  className="rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 font-bold text-white shadow-lg transition hover:scale-105 disabled:cursor-not-allowed disabled:bg-slate-300"
+>
+  Add To Cart
+</button>
                   </div>
                 </div>
               </article>

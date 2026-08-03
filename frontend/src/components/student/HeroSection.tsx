@@ -2,7 +2,7 @@ import { ArrowRight, Clock3, QrCode, Search, Sparkles } from 'lucide-react'
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-slate-50">
+    <section className="relative overflow-hidden bg-gradient-to-br from-slate-100 via-white to-emerald-50">
       {/* Background decoration */}
       <div className="absolute -left-32 top-20 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl" />
       <div className="absolute -right-32 top-0 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl" />
@@ -42,7 +42,7 @@ function HeroSection() {
 
             <button
               type="button"
-              className="hidden items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500 sm:flex"
+              className="hidden items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3 text-sm font-semibold text-white transition hover:scale-105 sm:flex"
             >
               Explore Menu
               <ArrowRight size={17} />
@@ -69,7 +69,7 @@ function HeroSection() {
 
         {/* RIGHT SIDE */}
         <div className="relative mx-auto w-full max-w-lg">
-          <div className="rounded-[2.5rem] bg-slate-950 p-7 shadow-2xl shadow-slate-300">
+          <div className="rounded-[2.5rem] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 p-8 shadow-2xl">
 
             <div className="flex items-center justify-between">
               <div>
@@ -80,7 +80,7 @@ function HeroSection() {
               </div>
 
               <div className="rounded-2xl bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-400">
-                LIVE
+                🟢 LIVE
               </div>
             </div>
 
@@ -149,7 +149,7 @@ function HeroSection() {
             </p>
 
             <p className="mt-1 text-xl font-black text-emerald-500">
-              ~8 minutes
+              Save up to 8 mins
             </p>
           </div>
         </div>

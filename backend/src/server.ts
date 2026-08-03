@@ -4,6 +4,8 @@ import dotenv from 'dotenv'
 import connectDB from './config/db.js'
 import productRoutes from './routes/productRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
+import adminRoutes from './routes/adminRoutes.js'
+import settingsRoutes from './routes/settingsRoutes.js'
 
 dotenv.config()
 connectDB()
@@ -16,6 +18,10 @@ app.use(cors())
 app.use(express.json())
 app.use('/api/products', productRoutes)
 app.use('/api/orders', orderRoutes)
+app.use('/api/admin', adminRoutes)
+app.use('/api/settings', settingsRoutes)
+
+// Test route
 
 // Test route
 app.get('/api/health', (_req, res) => {

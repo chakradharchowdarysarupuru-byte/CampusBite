@@ -111,6 +111,24 @@ router.post('/', async (req, res) => {
     })
   }
 })
+router.get('/', async (_req, res) => {
+  try {
+    const orders = await Order.find().sort({ createdAt: -1 })
+
+    res.status(200).json({
+      success: true,
+      count: orders.length,
+      orders,
+    })
+  } catch (error) {
+    console.error('Error fetching orders:', error)
+
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch orders',
+    })
+  }
+})
 
 router.get('/:pickupCode', async (req, res) => {
   try {
@@ -182,6 +200,44 @@ router.patch('/:pickupCode/status', async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update order status',
+    })
+  }
+})
+
+// Dashboard Statistics
+router.get('/dashboard/stats', async (_req, res) => {
+  try {
+    const orders = await Order.find()
+    const products = await Product.find()
+
+    const totalOrders = orders.length
+
+    const totalRevenue = orders.reduce(
+      (sum, order) => sum + order.totalAmount,
+      0
+    )
+
+    const pendingOrders = orders.filter(
+      (order) => order.status === 'Pending'
+    ).length
+
+    const totalProducts = products.length
+
+    res.json({
+      success: true,
+      stats: {
+        totalOrders,
+        totalRevenue,
+        pendingOrders,
+        totalProducts,
+      },
+    })
+  } catch (error) {
+    console.error(error)
+
+    res.status(500).json({
+      success: false,
+      message: 'Failed to load dashboard statistics',
     })
   }
 })
